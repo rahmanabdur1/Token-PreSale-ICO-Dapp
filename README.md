@@ -1,3 +1,128 @@
+## Web3 Voting dApp (Blockchain + Frontend only)
+
+This repository contains a fully functional decentralized Voting application consisting of:
+
+- Smart contracts (Solidity) with tests and deployment scripts using Hardhat
+- Frontend (Vite + React + TypeScript) to interact with the contracts via MetaMask
+- No backend server is included by design
+
+### Features
+
+- Create proposals on-chain (by the contract deployer/owner)
+- Wallet-holders can vote once per proposal
+- Tally results displayed in the UI
+
+### Prerequisites
+
+- Node.js 18+ and npm
+- MetaMask (or any EIP-1193 wallet) in your browser
+
+### Repository layout
+
+- `contracts/`: Hardhat project with Solidity contracts, tests, and deploy scripts
+- `frontend/`: Vite + React app that connects to your wallet and the deployed contract
+
+### Quick start (local)
+
+1) Install dependencies
+
+```bash
+cd contracts && npm install
+cd ../frontend && npm install
+```
+
+2) Start a local chain and deploy contracts
+
+```bash
+cd contracts
+npx hardhat node | cat
+# in another shell
+cd contracts
+npx hardhat run scripts/deploy.ts --network localhost | cat
+```
+
+The deploy script will print the `Voting` contract address. Copy it.
+
+3) Configure the frontend
+
+Create `frontend/.env` from the example and set the deployed address:
+
+```bash
+cp frontend/.env.example frontend/.env
+```
+
+Set in `frontend/.env`:
+
+```
+VITE_VOTING_ADDRESS=0x...  # paste the address from deployment output
+VITE_CHAIN_ID=31337        # hardhat local chain id
+```
+
+4) Run the frontend
+
+```bash
+cd frontend
+npm run dev -- --host
+```
+
+Open the printed URL in your browser, connect MetaMask to the Hardhat local network, and use the app.
+
+### Deploy to Sepolia (testnet)
+
+1) Fund a deployer wallet with test ETH
+
+2) Configure `contracts/.env` (see `.env.example`):
+
+```
+SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/YOUR_KEY
+PRIVATE_KEY=0xyour_private_key
+ETHERSCAN_API_KEY=optional_for_verification
+```
+
+3) Install deps and deploy:
+
+```bash
+cd contracts
+npm install
+npx hardhat run scripts/deploy.ts --network sepolia | cat
+```
+
+4) Update `frontend/.env`:
+
+```
+VITE_VOTING_ADDRESS=0x... # address from sepolia deployment
+VITE_CHAIN_ID=11155111
+```
+
+5) Build and serve the frontend:
+
+```bash
+cd frontend
+npm run build
+npm run preview -- --host
+```
+
+### Testing contracts
+
+```bash
+cd contracts
+npm test
+```
+
+### Notes on the referenced video
+
+This project implements a clean, production-grade baseline aligned with typical Web3 dApp tutorials: on-chain business logic with a tested Solidity contract, a minimal React UI for wallet connection and contract interaction, and simple deployment flows to local/testnet networks. No backend is included.
+
+### Security & production considerations
+
+- Contracts are kept intentionally simple for demo purposes
+- Always audit and fuzz-test before mainnet deployment
+- Consider role-based access, pausable patterns, and upgradeability where appropriate
+
+### License
+
+MIT
+
 # How to Build and Deploy Your Token Presale DApp (ICO) in 2024 - 2025
 
 How to Build and Deploy Your Token Presale DApp (ICO) in 2024 - 2025
