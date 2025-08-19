@@ -1,122 +1,128 @@
-# How to Build and Deploy Your Token Presale DApp (ICO) in 2024 - 2025
+# Counter dApp (Frontend + Smart Contracts)
 
-How to Build and Deploy Your Token Presale DApp (ICO) in 2024 - 2025
+A minimal full-stack Web3 project without a traditional backend. It includes:
 
-In this comprehensive tutorial, we'll guide you through the process of building and deploying your very own Token Presale DApp (ICO) in 2024. Whether you're a seasoned developer or new to blockchain, this video covers everything you need to know to get your token presale up and running.
+- Solidity smart contract (`Counter.sol`) with tests and deploy scripts (Hardhat + TypeScript)
+- React + Vite + TypeScript frontend using `ethers` v6
+- Local development via Hardhat node; optional Sepolia deployment with env vars
 
-🔍 In This Video:
+## Prerequisites
 
-- Introduction to ICOs and Token Presales - Understand the basics and importance of ICOs and how they help in raising funds for your project.
-- Setting Up Your Development Environment - Learn how to prepare your tools and environment for blockchain development.
-- Smart Contract Development - Step-by-step guide to writing, deploying, and verifying your ERC-20 token and presale contracts.
-- Creating the Frontend DApp - How to build a user-friendly interface for investors to participate in your token presale.
-- Integrating MetaMask and Wallets - Ensure seamless integration with MetaMask and other popular wallets.
-- Security Best Practices - Tips and best practices to secure your smart contracts and DApp.
-- Deploying Your ICO - Final steps to deploy your presale DApp and go live.
+- Node.js 18+
+- A browser wallet (e.g., MetaMask)
 
-## Project Overview
+## Project Structure
 
-![alt text](https://www.daulathussain.com/wp-content/uploads/2024/05/Build-and-deploy-token-presale-ico-dapp.png)
-
-Kindly follow the following Instructions to run the project in your system and install the necessary requirements
-
-- [Final Source Code](https://www.theblockchaincoders.com/sourceCode/how-to-build-and-deploy-your-token-presale-dapp-(ico)-in-2024-2025)
-
-#### Setup Video
-
-- [Final Code Setup video](https://youtu.be/rtDfE8R9Yxk)
-
-```https://code.visualstudio.com/download
-  WATCH: Setup & Demo Of Project
+```
+workspace/
+  contracts/               # Hardhat project (TypeScript)
+    contracts/Counter.sol
+    scripts/deploy.ts
+    test/Counter.ts
+    hardhat.config.ts
+    package.json
+  frontend/                # Vite + React + TS frontend
+    src/
+      App.tsx
+      main.tsx
+      lib/eth.ts
+      contracts/Counter.json  # Auto-written by deploy script
+      styles.css
+    index.html
+    package.json
+  README.md
 ```
 
-#### Install Vs Code Editor
+## Getting Started (Local)
 
-```https://code.visualstudio.com/download
-  GET: VsCode Editor
+1. Install dependencies
+
+```
+# Contracts
+cd contracts
+npm i
+
+# Frontend
+cd ../frontend
+npm i
 ```
 
-#### NodeJs & NPM Version
+2. Run a local Hardhat node
 
-```https://nodejs.org/en/download
-  NodeJs: v18.12.1
-  NPM: 8.19.2
+```
+cd ../contracts
+npm run node
 ```
 
-#### Clone Starter File
+3. In a separate terminal, deploy to localhost and export the ABI + address to the frontend
 
-```https://github.com/daulathussain/Airdrop-Crypto-Starter-File
-  GET: Project Starter File Download
+```
+cd contracts
+npm run deploy:local
 ```
 
-All you need to follow the complete project and follow the instructions which are explained in the tutorial by Daulat
+This writes `frontend/src/contracts/Counter.json` with the deployed address and ABI.
 
-## Final Code Instruction
+4. Run the frontend
 
-If you download the final source code then you can follow the following instructions to run the Dapp successfully
-
-#### What You Will Get
-
-Once you download the final source code, you will get a ZIP file, then you will have 2 FOLDERS & README file which contain all the instructions to run the project and set video
-
-#### Setup Video
-
-```https://code.visualstudio.com/download
-  WATCH: Setup & Demo Of Project
+```
+cd ../frontend
+npm run dev
 ```
 
-#### Final Source Code
+Visit the printed URL (default `http://localhost:5173`). Connect your wallet (make sure it’s pointed to the local network if you want to transact against Hardhat node) and interact with the counter.
 
-```https://www.theblockchaincoders.com/SourceCode
-  Download the Final Source Code
+## Test the Contracts
+
+```
+cd contracts
+npm test
 ```
 
-#### Install Vs Code Editor
+## Deploy to Sepolia (Optional)
 
-```https://code.visualstudio.com/download
-  GET: VsCode Editor
+Create a `.env` file in `contracts/`:
+
+```
+PRIVATE_KEY=0xYOUR_PRIVATE_KEY
+ALCHEMY_API_KEY=YOUR_ALCHEMY_KEY
 ```
 
-#### NodeJs & NPM Version
+Then deploy:
 
-```https://nodejs.org/en/download
-  NodeJs: v18.12.1
-  NPM: 8.19.2
+```
+cd contracts
+npm run deploy:sepolia
 ```
 
-#### Test Faucets
+The script will re-write `frontend/src/contracts/Counter.json` with the Sepolia address and ABI.
 
-Alchemy will provide you with some free test faucets which you can transfer to your wallet address for deploying the contract
+## Notes
 
-```https://faucet.polygon.technology/
-  Get: Free Test Faucets
-  URL : https://faucet.polygon.technology/
-```
+- The frontend uses `ethers` v6 and BigInt for on-chain integers; values are converted to string for rendering.
+- No backend server is included; the frontend reads/writes directly to the blockchain.
+- If MetaMask is not connected to the same network as your contract, transactions will fail or reads won’t work.
 
-#### RemixID
+## Commands Reference
 
-We are using RemixID for deploying the contract and generation of the ABI in the project, but you can use any other tools like Hardhat, etc.
+Contracts (Hardhat):
 
-```https://remix-project.org
-  OPEN: RemixID
-  URL: https://remix-project.org
-```
+- `npm run build` — compile contracts
+- `npm test` — run tests
+- `npm run node` — start local node
+- `npm run deploy:local` — deploy to local node and export ABI/address for frontend
+- `npm run deploy:sepolia` — deploy to Sepolia (requires `.env`)
 
-#### Polygon Mumbai
+Frontend (Vite):
 
-```https://amoy.polygonscan.com/
-  OPEN: Polygon Amoy
-  URL: https://amoy.polygonscan.com/
-```
+- `npm run dev` — start dev server
+- `npm run build` — build for production
+- `npm run preview` — preview production build
 
-## Important Links
+## Security & Production
 
-- [Get Pro Blockchain Developer Course](https://www.theblockchaincoders.com/pro-nft-marketplace)
-- [Support Creator](https://bit.ly/Support-Creator)
-- [All Projects Source Code](https://www.theblockchaincoders.com/SourceCode)
+This example is educational. Before production:
 
-## Authors
-
-- [@theblockchaincoders.com](https://www.theblockchaincoders.com/)
-- [@consultancy](https://www.theblockchaincoders.com/consultancy)
-- [@youtube](https://www.youtube.com/@daulathussain)
+- Add access controls, ownership, and thorough audits
+- Add proper error handling and UX in the frontend
+- Configure build/deploy pipelines and environment separation
